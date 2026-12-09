@@ -130,6 +130,10 @@ Table~\ref{tab:insample} reports full-sample estimates. Volatility is highly per
 \resizebox{\linewidth}{!}{\input{tables/tab_insample.tex}}
 \end{table}
 
+\subsection{Software and use of AI tools}
+
+All computations use Python with NumPy, SciPy, pandas, statsmodels, numba and the \texttt{arch} package. In line with the journal's policy on AI-generated content, we disclose that Anthropic Claude (Claude Opus 5.5) was used to write and debug the analysis code (model likelihoods, rolling forecasts, backtests, the Monte Carlo study and the generation of tables and figures) and to draft the manuscript text from the results that code produced. The author designed the study, specified the models, the sample and the evaluation, and verified the code and results: the code includes numerical unit tests, the GARCH estimates were cross-checked against the independent \texttt{arch} package, and the replication package reruns the full analysis from the raw data and confirms that every number, table and figure in the paper is reproduced.
+
 \section{Forecasting design and evaluation}\label{sec:eval}
 
 \paragraph{Rolling forecasts.} Each model is estimated on a rolling window of \windowLen{} returns (about six years) and re-estimated every \refitEvery{} returns (about one month). Between re-estimations, parameters are fixed, while GARCH variances are updated daily with observed returns, so the forecast for day $t$ uses information up to $t-1$ only. The first forecast is for \oosStart{}, giving \oosN{} out-of-sample days that cover all five stress episodes. To reduce the cost of repeated estimation, each re-estimation starts from the previous estimate and one default value, and every twelfth uses the full set of starting values.
