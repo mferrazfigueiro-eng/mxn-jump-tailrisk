@@ -7,7 +7,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-6996-0048"
     affiliation: "Instituto Tecnológico y de Estudios Superiores de Monterrey"
 version: "1.0.2"
-date-released: "2026-11-18"
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/mferrazfigueiro-eng/mxn-jump-tailrisk"
 doi: "10.5281/zenodo.24353202"
